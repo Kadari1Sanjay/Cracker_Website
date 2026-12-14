@@ -1,0 +1,426 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Administrator record granting privileged dashboard access.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Admin email address"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["superadmin", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public and private profile data for registered customers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 15
+        },
+        "savedAddresses": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "email"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Diwali cracker catalog product entity.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "categoryId": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "categoryName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "price": {
+          "type": "number"
+        },
+        "originalPrice": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "stock": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "additionalImages": {
+          "type": "array"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "isBestSeller": {
+          "type": "boolean"
+        },
+        "soundLevel": {
+          "type": "string",
+          "enum": ["Low", "Medium", "High", "Sparkle Only"]
+        },
+        "greenCrackerCertified": {
+          "type": "boolean"
+        },
+        "safetyDistance": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "categoryId", "price", "unit", "stock", "isActive"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Cracker product categorization entity.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "slug": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "displayOrder": {
+          "type": "number"
+        }
+      },
+      "required": ["name", "slug"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase transaction record.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 15
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "address": {
+          "type": "object"
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "deliveryCharge": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD", "ONLINE", "RAZORPAY"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "paid", "failed"]
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": [
+            "Pending",
+            "Confirmed",
+            "Processing",
+            "Packed",
+            "Shipped",
+            "Out for Delivery",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "statusNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "phone",
+        "address",
+        "items",
+        "subtotal",
+        "total",
+        "paymentMethod",
+        "paymentStatus",
+        "orderStatus"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront branding, contact, delivery, and safety configuration.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "deliveryCharge": {
+          "type": "number"
+        },
+        "freeDeliveryThreshold": {
+          "type": "number"
+        },
+        "minOrderAmount": {
+          "type": "number"
+        },
+        "codEnabled": {
+          "type": "boolean"
+        },
+        "onlinePaymentEnabled": {
+          "type": "boolean"
+        },
+        "announcement": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "heroTitle": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "safetyAdvisory": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "legalNotice": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["storeName", "phone", "deliveryCharge"]
+    },
+    "AdminDeviceToken": {
+      "title": "AdminDeviceToken",
+      "description": "Registered FCM web and mobile device push tokens for authorized store administrators.",
+      "type": "object",
+      "properties": {
+        "tokenId": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "adminUid": {
+          "type": "string"
+        },
+        "adminEmail": {
+          "type": "string"
+        },
+        "deviceType": {
+          "type": "string"
+        },
+        "deviceName": {
+          "type": "string"
+        },
+        "userAgent": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["token", "adminUid", "adminEmail", "enabled"]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Idempotent log of dispatched order notifications preventing duplicate alerts.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string"
+        },
+        "orderNumber": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tokensCount": {
+          "type": "number"
+        },
+        "successCount": {
+          "type": "number"
+        },
+        "failureCount": {
+          "type": "number"
+        },
+        "dispatchedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderId", "status"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Registered admins with dashboard privileges."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profiles and saved addresses."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog of Diwali crackers and fireworks."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Categories for grouping crackers."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer purchase orders and status tracking."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Global store configuration and business details."
+    },
+    "/admin_fcm_tokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/AdminDeviceToken" },
+      "description": "Registered FCM tokens for authorized admin push notifications."
+    },
+    "/notification_logs/{logId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Logs of dispatched push notifications guaranteeing trigger idempotency."
+    }
+  }
+}

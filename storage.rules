@@ -1,0 +1,39 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Default deny catch-all
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedAdminEmail(email) {
+      return email is string && (
+        hashing.sha256(email.lower().utf8()).toHexString().lower() == 'adeecdda7e6c085e9b4c33a00fc56283f6e3e5e2843b96d4679fd22af3565a1a' ||
+        hashing.sha256(email.lower().utf8()).toHexString().lower() == '3b215f15e09acff8a3e25d6f1ddda037ee010ac77b6807bc45ae82b58184fbdf'
+      );
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             isAuthorizedAdminEmail(request.auth.token.email);
+    }
+
+    // Product Images Directory
+    // Public read so all customer storefront visitors can see product images without logging in.
+    // Writes, updates, deletes strictly restricted to verified authorized admin accounts only.
+    match /products/{imageId} {
+      allow read: if true;
+      allow write: if isAdmin() &&
+                      request.resource.size < 10 * 1024 * 1024 && // 10MB max image size
+                      request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin();
+    }
+  }
+}

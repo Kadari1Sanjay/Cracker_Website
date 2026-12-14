@@ -1,0 +1,6 @@
+{
+  "name": "Diwali Crackers Store",
+  "description": "Premium online Diwali crackers and fireworks store in India featuring ground chakkars, flower pots, rockets, bombs, sparklers, and festive gift boxes with real-time Firestore catalog, cart, checkout, and admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

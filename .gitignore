@@ -1,0 +1,27 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Environment files (keep .env.example template only)
+.env
+.env.local
+.env.*.local
+.env*
+!.env.example
+
+# Private keys, keystores, and service account credentials
+*.keystore
+*.jks
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*serviceAccount*.json
+firebase-adminsdk*.json
+firebase-applet-config.json
+.firebase/
+.aistudio/
